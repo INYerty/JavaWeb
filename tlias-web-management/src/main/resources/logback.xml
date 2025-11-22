@@ -3,13 +3,51 @@
     <!-- 控制台输出 -->
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
-            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度  %logger{50}: 最长50个字符(超出.切割)  %msg：日志消息，%n是换行符 -->
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <!--格式化输出：
+            %d 表示日期 SSS代表毫秒，
+            %thread 表示线程名，
+
+            %-5level表示级别从左统一显示5个字符宽度，如果不足用空格补全
+            %level是指的日志级别 DEBUG INFO等
+
+            %logger显示日志记录器的名称，是传递进来的,{50}是限定输出长度，
+            如果超过50个字符，就会简写，org.inyert.LogTest->o.i.LogTest
+
+            %msg表示日志消息， 输出的是log.info输出的是什么信息，%msg就是什么信息
+            %n表示换行符 -->
+
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n</pattern>
         </encoder>
     </appender>
-    
+
+    <!-- 系统文件输出 -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 日志文件输出的文件名, %i表示序号 -->
+            <FileNamePattern>D:/tlias-%d{yyyy-MM-dd}-%i.log</FileNamePattern>
+            <!-- 最多保留的历史日志文件数量 -->
+            <MaxHistory>30</MaxHistory>
+            <!-- 最大文件大小，超过这个大小会触发滚动到新文件，默认为 10MB -->
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--格式化输出：%d 表示日期，%thread 表示线程名，%-5level表示级别从左显示5个字符宽度，%msg表示日志消息，%n表示换行符 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}-%msg%n</pattern>
+        </encoder>
+    </appender>
+
     <!-- 日志输出级别 -->
-    <root level="debug">
-        <appender-ref ref="STDOUT" />
+    <root level="info">
+        <!--日志级别：(由上到下级别升高)  level后面跟的级别，大于等于该级别才会输出
+        TRACE:追踪，最细的日志级别
+        DEBUG:调试，一般用于开发阶段，开发人员输出，上线关闭
+        INFO:信息，一般用于开发阶段，开发人员输出，上线关闭
+        WARN:警告，一般用于开发阶段，开发人员输出，上线关闭
+        ERROR:错误，一般用于开发阶段，开发人员输出，上线关闭
+
+        ALL:所有日志都要输出-->
+        <appender-ref ref="STDOUT" />   <!--见上面的注释，意思是输出到控制台 consoleAppender-->
+        <appender-ref ref="FILE" />   <!--见上面的注释，意思是输出到文件 fileAppender-->
     </root>
 </configuration>
