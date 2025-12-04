@@ -9,6 +9,12 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: 1234
+  servlet:
+    multipart:
+      #最大单个文件大小
+      max-file-size: 5MB
+      #最大请求大小
+      max-request-size: 10MB
 
 #Mybatis的相关配置
 mybatis:
@@ -19,3 +25,20 @@ mybatis:
     map-underscore-to-camel-case: true
 
 #  mapper-locations: classpath:mapper/*.xml
+
+
+#配置事务管理日志级别
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+
+#    private String endpoint = "https://oss-cn-beijing.aliyuncs.com";
+#    private String bucketName = "java-ai-heima01";
+#    private String region = "cn-beijing";
+#阿里云OSS配置
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: java-ai-heima01
+    region: cn-beijing
