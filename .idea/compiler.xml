@@ -17,6 +17,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="springboot-aop-quickstart" />
+        <module name="springboot-web-config" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="17" />
@@ -24,6 +25,7 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="springboot-aop-quickstart" options="-parameters" />
+      <module name="springboot-web-config" options="-parameters" />
       <module name="tlias-web-management" options="-parameters" />
     </option>
   </component>

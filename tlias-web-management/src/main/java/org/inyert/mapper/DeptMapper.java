@@ -34,7 +34,7 @@ public interface DeptMapper {
 
     //根据id查询部门数据
     @Select("select id, name, create_time, update_time from dept where id = #{id}")
-    public List<Dept> findDeptById(Integer id);
+    public Dept findDeptById(Integer id);
 
 
 }

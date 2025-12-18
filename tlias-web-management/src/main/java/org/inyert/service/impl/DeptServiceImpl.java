@@ -32,7 +32,7 @@ public class DeptServiceImpl implements DeptService {
         deptMapper.updateDept(dept);
     }
 
-    public List<Dept> getDeptById(Integer id) {
+    public Dept getDeptById(Integer id) {
         return deptMapper.findDeptById(id);
     }
 

@@ -10,5 +10,5 @@ public interface DeptService {
     void deleteDeptByid(Integer id);
     void addDept(Dept dept);
     void updateDept(Dept dept);
-    List<Dept> getDeptById(Integer id);
+    Dept getDeptById(Integer id);
 }

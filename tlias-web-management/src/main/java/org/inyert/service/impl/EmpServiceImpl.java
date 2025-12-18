@@ -71,8 +71,6 @@ public class EmpServiceImpl implements EmpService {
     public PageResult<Emp> page(EmpQueryParam empQueryParam) {
         //1.设置分页参数(PageHelper)
         PageHelper.startPage(empQueryParam.getPage(), empQueryParam.getPageSize());
-
-
         //2.执行查询
         List<Emp> empList = empMapper.list(empQueryParam);
 

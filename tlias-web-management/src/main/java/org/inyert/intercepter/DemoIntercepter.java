@@ -9,7 +9,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
 @Slf4j
-@Component
+//@Component
 public class DemoIntercepter implements HandlerInterceptor {
 
     //在目标资源方法之前运行 -- 返回值为Boolean类型：true表示放行，false表示不放行

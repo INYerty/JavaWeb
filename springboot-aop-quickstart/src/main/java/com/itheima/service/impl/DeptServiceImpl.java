@@ -1,5 +1,6 @@
 package com.itheima.service.impl;
 
+import com.itheima.anno.LogOperation;
 import com.itheima.mapper.DeptMapper;
 import com.itheima.pojo.Dept;
 import com.itheima.service.DeptService;
@@ -17,6 +18,7 @@ public class DeptServiceImpl implements DeptService {
     private DeptMapper deptMapper;
 
     @Override
+    @LogOperation
     public List<Dept> list() {
         //int i = 1/0;  //验证AfterThrowingAspect
         List<Dept> deptList = deptMapper.list();
@@ -24,6 +26,7 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
+    @LogOperation
     public void delete(Integer id) {
         deptMapper.delete(id);
     }

@@ -1,10 +1,12 @@
 package org.inyert.filter;
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.inyert.utils.CurrentHolder;
 import org.inyert.utils.JwtUtils;
 
 import java.io.IOException;
@@ -36,7 +38,13 @@ public class TokenFilter implements Filter {
         }
         //5.令牌存在则解析令牌，如果校验失败，返回错误信息，返回状态码401
         try {
-            JwtUtils.parseJwt(token);
+            Claims claims = JwtUtils.parseJwt(token);
+            Integer empId = Integer.valueOf(claims.get("id").toString());
+            String usernameString = claims.get("username").toString();
+            CurrentHolder.setCurrentId(empId);
+            CurrentHolder.setCurrentName(usernameString);
+            log.info("当前用户id为：{},将其存入ThreadLocal",empId);
+            log.info("当前用户名为：{},将其存入ThreadLocal",usernameString);
         } catch (Exception e) {
             log.info("令牌非法，相应401");
             response.setStatus(401);
@@ -45,6 +53,8 @@ public class TokenFilter implements Filter {
         //6.令牌校验成功，放行
         log.info("令牌合法，放行");
         filterChain.doFilter(request,response);
+        //7.请求处理完毕，移除当前用户id,删除ThreadLocal中的数据：一定是放行之后再删除
+        CurrentHolder.remove();
         return;
     }
 }

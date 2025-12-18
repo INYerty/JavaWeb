@@ -19,14 +19,14 @@ public class JwtTest {
         dataMap.put("username","admin");
         String jwt =  Jwts.builder().signWith(SignatureAlgorithm.HS256,"546L5pm654Kc")//指定加密算法及密钥
                 .addClaims(dataMap)//添加自定义信息 Map集合
-                .setExpiration(new Date(System.currentTimeMillis()+1000*60))//设置过期时间 + 1小时
+                .setExpiration(new Date(System.currentTimeMillis()+1000*60*60*24*20))//设置过期时间 + 20 天
                 .compact();//生成JWT令牌
         System.out.println(jwt);
     }
 
     @Test
     public void testparseJwt(){
-        String token = "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImV4cCI6MTc2NDgxNTMxN30.8au34XjKTtcgyxsiIT0utsJclH-H7zcDrwmZG9Re71E";
+        String token = "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImV4cCI6MTc2NjczODIwMX0.pUYYzpPoTDX1EbTj-aYRjfdtHGUOqeC86BB8m8XMRf0";
         Claims claims = Jwts.parser().setSigningKey("546L5pm654Kc")//指定密钥
                 .parseClaimsJws(token)
                 .getBody();//解析JWT令牌 Map集合

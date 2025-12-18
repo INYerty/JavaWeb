@@ -3,6 +3,7 @@ package org.inyert.controller;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.inyert.anno.Log;
 import org.inyert.mapper.DeptMapper;
 import org.inyert.pojo.Dept;
 import org.inyert.pojo.Result;
@@ -64,7 +65,7 @@ public class DeptController {
 
     /*方法三：如果前端传递的请求参数名与服务端方法的形参变量名相同时，直接定义方法形参即可接收。
     (省略@RequestParam)*/
-
+    @Log
     public Result delete(Integer id){
         deptService.deleteDeptByid(id);
         /*System.out.println("根据ID删除部门:"+ id);*/
@@ -73,6 +74,7 @@ public class DeptController {
     }
     @PostMapping  /*路径在类前面定义了为/depts 所以可以省略路径，本质是类上面的路径拼接上方法的路径*/
     /*@PostMapping("/depts")*/
+    @Log
     public Result add(@RequestBody Dept dept){ //@RequestBody注解，将前端传递的JSON数据转为Dept对象
         deptService.addDept(dept);
         /*System.out.println("添加部门:"+ dept);*/
@@ -88,16 +90,17 @@ public class DeptController {
     //@PathVariable("路径参数名")获取路径参数的值
     //简化：如果路径参数@PathVariable("id")里面的id和形参变量名(Integer deptId)一致(现在不一样)，可以简写为@PathVariable
     public Result getDeptById(@PathVariable("id") Integer deptId){
-        List<Dept> depts = deptService.getDeptById(deptId); //可以封装成Dept 不用List<Dept> 因为查询结果只会返回一个部门数据
+        Dept dept = deptService.getDeptById(deptId); //可以封装成Dept 不用List<Dept> 因为查询结果只会返回一个部门数据
         /*System.out.println("根据ID查询部门:"+ deptId);*/
         log.info("根据ID查询部门:{}",deptId);
-        return Result.success(depts);
+        return Result.success(dept);
     }
 
 
     /*修改部门*/
     @PutMapping   /* "/depts"路径在类前面定义了为/depts 所以可以省略路径，本质是类上面的路径拼接上方法的路径*/
     /*@PutMapping("/depts")*/
+    @Log
     public Result updateDepts(@RequestBody Dept dept){
         deptService.updateDept(dept);
         /*System.out.println("修改部门:"+ dept);*/

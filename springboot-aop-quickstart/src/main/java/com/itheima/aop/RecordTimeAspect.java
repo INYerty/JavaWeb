@@ -8,7 +8,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
 @Slf4j
-@Aspect
+//@Aspect
 @Component
 public class RecordTimeAspect {
     @Around("execution(* com.itheima.service.impl.*.*(..))")//匹配所有service包下的所有方法
